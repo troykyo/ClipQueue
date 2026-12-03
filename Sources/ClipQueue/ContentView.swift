@@ -9,6 +9,23 @@ struct ContentView: View {
         case history = "History"
         case queue = "Queue"
         case urls = "Top URLs"
+
+        /// Each view has its own colour so it is obvious which one is showing.
+        var tint: Color {
+            switch self {
+            case .history: return .blue
+            case .queue: return .orange
+            case .urls: return .green
+            }
+        }
+
+        var symbol: String {
+            switch self {
+            case .history: return "clock.arrow.circlepath"
+            case .queue: return "list.number"
+            case .urls: return "link"
+            }
+        }
     }
 
     var body: some View {
@@ -22,6 +39,17 @@ struct ContentView: View {
             .labelsHidden()
             .padding(10)
 
+            HStack(spacing: 6) {
+                Image(systemName: model.tab.symbol)
+                Text(model.tab.rawValue)
+                Spacer()
+            }
+            .font(.system(size: 12, weight: .semibold))
+            .foregroundStyle(.white)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .background(model.tab.tint)
+
             if !model.canPaste { PermissionBanner(model: model) }
 
             Group {
@@ -31,7 +59,9 @@ struct ContentView: View {
                 case .urls: URLsView(model: model)
                 }
             }
+            .padding(.top, 8)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(model.tab.tint.opacity(0.08))
 
             Divider()
             Footer(model: model)
