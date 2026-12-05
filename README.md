@@ -11,13 +11,12 @@ A macOS menubar clipboard manager with sequential paste: queue up several clips,
 Needs macOS 13+ and the Swift toolchain (Xcode or the Command Line Tools).
 
 ```bash
-./Scripts/build-app.sh
-open build/ClipQueue.app
+./Scripts/install.sh
 ```
 
-To keep it, drag `build/ClipQueue.app` into `/Applications` and turn on **Launch at Login** from the gear menu.
+This builds the app, copies it to `/Applications/ClipQueue.app` and starts it. Turn on **Launch at Login** from the gear menu to keep it running. (`./Scripts/build-app.sh` only builds `build/ClipQueue.app`.)
 
-On first launch macOS asks for **Accessibility** access (System Settings → Privacy & Security → Accessibility). ClipQueue needs it to press ⌘V for you and to count your own ⌘V presses. Without it, history still records and clips are placed on the clipboard for you to paste by hand. The app is ad-hoc signed, so macOS asks again after each rebuild.
+On first launch macOS asks for **Accessibility** access (System Settings → Privacy & Security → Accessibility). ClipQueue needs it to press ⌘V for you and to count your own ⌘V presses. Without it, history still records and clips are placed on the clipboard for you to paste by hand. If ClipQueue is not in that list, press **+** and choose `/Applications/ClipQueue.app`. The app is ad-hoc signed, so the permission has to be given again after each rebuild.
 
 ## Shortcuts
 
