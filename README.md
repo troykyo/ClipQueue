@@ -8,7 +8,7 @@ A macOS menubar clipboard manager with sequential paste: queue up several clips,
 
 ## Build and run
 
-Needs macOS 13+ and the Swift toolchain (Xcode or the Command Line Tools).
+Written for and tested on macOS 27.2.1. The package allows macOS 13 or later, but older versions are untested. Needs the Swift toolchain (Xcode or the Command Line Tools).
 
 ```bash
 ./Scripts/install.sh
@@ -43,6 +43,10 @@ swift test
 ```
 
 `Sources/ClipQueueCore` holds the history buffer, paste queue and URL counting (no UI, unit tested). `Sources/ClipQueue` is the AppKit/SwiftUI menubar app.
+
+## How it was made
+
+Written with Claude, Anthropic's AI coding tool, for macOS 27.2.1.
 
 ## License
 
