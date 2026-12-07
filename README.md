@@ -43,3 +43,7 @@ swift test
 ```
 
 `Sources/ClipQueueCore` holds the history buffer, paste queue and URL counting (no UI, unit tested). `Sources/ClipQueue` is the AppKit/SwiftUI menubar app.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
